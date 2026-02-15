@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Kwa BONUS MVP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Total Points</h2>
+  <div class="card">
+    <h1 id="totalPoints">0 pts</h1>
+  </div>
+
+  <h3>Your Merchants</h3>
+
+  <div id="merchants"></div>
+
+  <script>
+    let merchants = [
+      { id: 1, name: "Super Market Plus", points: 320 },
+      { id: 2, name: "Electro World", points: 150 },
+      { id: 3, name: "Fashion Hub", points: 210 }
+    ];
+
+    function render() {
+      let container = document.getElementById("merchants");
+      container.innerHTML = "";
+
+      let total = 0;
+
+      merchants.forEach(m => {
+        total += m.points;
+
+        container.innerHTML += `
+          <div class="card">
+            <h4>${m.name}</h4>
+            <p>${m.points} pts</p>
+            <button class="button" onclick="redeem(${m.id})">
+              Redeem 50 pts
+            </button>
+          </div>
+        `;
+      });
+
+      document.getElementById("totalPoints").innerText = total + " pts";
+    }
+
+    function redeem(id) {
+      merchants = merchants.map(m => {
+        if (m.id === id && m.points >= 50) {
+          return { ...m, points: m.points - 50 };
+        }
+        return m;
+      });
+
+      alert("Bonus Redeemed Successfully!");
+      render();
+    }
+
+    render();
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Kwa BONUS MVP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Total Points</h2>
+  <div class="card">
+    <h1 id="totalPoints">0 pts</h1>
+  </div>
+
+  <h3>Your Merchants</h3>
+
+  <div id="merchants"></div>
+
+  <script>
+    let merchants = [
+      { id: 1, name: "Super Market Plus", points: 320 },
+      { id: 2, name: "Electro World", points: 150 },
+      { id: 3, name: "Fashion Hub", points: 210 }
+    ];
+
+    function render() {
+      let container = document.getElementById("merchants");
+      container.innerHTML = "";
+
+      let total = 0;
+
+      merchants.forEach(m => {
+        total += m.points;
+
+        container.innerHTML += `
+          <div class="card">
+            <h4>${m.name}</h4>
+            <p>${m.points} pts</p>
+            <button class="button" onclick="redeem(${m.id})">
+              Redeem 50 pts
+            </button>
+          </div>
+        `;
+      });
+
+      document.getElementById("totalPoints").innerText = total + " pts";
+    }
+
+    function redeem(id) {
+      merchants = merchants.map(m => {
+        if (m.id === id && m.points >= 50) {
+          return { ...m, points: m.points - 50 };
+        }
+        return m;
+      });
+
+      alert("Bonus Redeemed Successfully!");
+      render();
+    }
+
+    render();
+  </script>
+
+</body>
+</html>
